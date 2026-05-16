@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Snake Store — Catálogo de ropa y accesorios" />
+  <title>Snake Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/styles/main.css" />
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy }
+      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    // ── CONFIGURACIÓN FIREBASE ─────────────────────────────────────
+
+    const firebaseConfig = {
+      apiKey:            "AIzaSyDao2U8vEi8OGLOBFM9NcbgJq_bWsd181s",
+      authDomain:        "snake-store-168ca.firebaseapp.com",
+      projectId:         "snake-store-168ca",
+      storageBucket:     "snake-store-168ca.firebasestorage.app",
+      messagingSenderId: "281656007665",
+      appId:             "1:281656007665:web:3039a3884d2e0322250250"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db  = getFirestore(app);
+
+    // Exponer al scope global para que los scripts JSX lo usen
+    window.__db  = db;
+    window.__firebase = { collection, getDocs, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy };
+
+    // Señal de que Firebase está listo
+    window.dispatchEvent(new Event("firebase-ready"));
+  </script>
+
+  <!-- React + Babel -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- App -->
+  <script type="text/babel" src="src/utils/helpers.js"    data-type="module"></script>
+  <script type="text/babel" src="src/utils/db.js"         data-type="module"></script>
+  <script type="text/babel" src="src/components/shared.jsx" data-type="module"></script>
+  <script type="text/babel" src="src/pages/LoginPage.jsx"   data-type="module"></script>
+  <script type="text/babel" src="src/pages/AdminPage.jsx"   data-type="module"></script>
+  <script type="text/babel" src="src/pages/CatalogPage.jsx" data-type="module"></script>
+  <script type="text/babel" src="src/pages/ProductPublic.jsx" data-type="module"></script>
+  <script type="text/babel" src="src/App.jsx"               data-type="module"></script>
+</body>
+</html>
